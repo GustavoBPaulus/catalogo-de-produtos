@@ -1,47 +1,132 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+  import ProductCard from './components/ProductCard.vue';
+  import { ref } from 'vue';
+
+  //dados de exemplo
+  const produtos = ref(
+      [{
+        id: 1,
+        nome: 'Pizza Calabresa',
+        descricao: 'Pizza com calabresa, cebola e azeitonas.',
+        preco: 29.99,
+        imagem: 'https://www.sabornamesa.com.br/media/k2/items/cache/513d7a0ab11e38f7bd117d760146fed3_XL.jpg',
+      },
+        {
+          id: 2,
+          nome: 'Pizza 4 queijos',
+          descricao: 'Pizza com mussarela, parmesão, provolone e gorgonzola.',
+          preco: 34.99,
+          imagem: 'https://www.portalumami.com.br/app/uploads/2021/07/Pizza-4-queijos.jpg',
+        },
+
+        {
+          id: 3,
+          nome: 'pizza margherita',
+          descricao: 'Pizza com tomate manjericão e azeite.',
+          preco: 32.99,
+          imagem: 'https://guiadacozinha.com.br/wp-content/uploads/2007/01/Pizza-marguerita-caseira.webp',
+        }
+
+      ]);
+  const novoProduto = ref(
+      {
+        nome: '',
+        descricao: '',
+        preco: 0,
+        imagem: '',
+      }
+  );
+function adicionarProduto(){
+  produtos.value.push(
+      {
+      id: produtos.value.length + 1,
+      ...novoProduto.value,
+      }
+  );
+  novoProduto.value = {
+    nome: '',
+    descricao: '',
+    preco: 0,
+    imagem: '',
+  };
+
+}
+
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+    <main>
+      <h1>Catalogo de Produtos</h1>
+      <form @submit.prevent="adicionarProduto">
+        <div>
+          <label for="nome">Nome: </label>
+            <input v-model="novoProduto.nome" id="nome" type="text" placeholder="Nome" required/>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
+        </div>
+        <div>
+          <label for="descricao">Descrição: </label>
+            <input v-model="novoProduto.descricao" id="descricao" type="text" placeholder="Descrição" required/>
+        </div>
 
-  <main>
-    <TheWelcome />
-  </main>
+        <div>
+          <label for="preco">Preço: </label>
+            <input v-model="novoProduto.preco" id="preco" type="number" placeholder="Preço" required/>
+        </div>
+
+        <div>
+          <label for="imagem">Imagem URL: </label>
+          <input v-model = "novoProduto.imagem" id="imagem" type="text" placeholder="Imagem" required/>
+        </div>
+        <button type="submit">Adicionar produto</button>
+      </form>
+
+      <section class="product-list">
+        <product-card v-for="produto in produtos" :key="produto.id" :produto="produto"/>
+
+      </section>
+
+    </main>
+
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.product-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
+  form{
+    margin-top: 1rem;
     display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  form label{
+    display: block;
+    margin-bottom: .2rem;
+  }
+  form input{
+    /* padrão */
+    box-sizing: border-box;
+    padding: .5rem;
+    width: 100%;
+    /* adicional */
+    border: 1px solid;
+    border-radius: 4px;
+    font-size: 1rem;
+
   }
 
-  .logo {
-    margin: 0 2rem 0 0;
+  button{
+    padding: .5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    max-width: 200px;
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+
   }
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
 </style>
